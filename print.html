@@ -585,7 +585,7 @@ copy-at-version; a change to it is made in the template and propagated by
 <code>host-lifecycle upgrade</code>, never re-litigated as a project <code>call/</code>.</p>
 <p><strong>Anti-ouroboros.</strong> A project must avoid feeding on its own methodological tail. If a
 <code>call/</code> decision restates a methodology rule that is then settled or changed
-upstream in the spine, retire it the MADR way: set <code>Status: superseded by the spine</code> in place (records are immutable: you change status, never delete). The
+upstream in the spine, retire it the MADR way: set <code>Status: superseded by the  spine</code> in place (records are immutable: you change status, never delete). The
 live (<code>accepted</code>) Why room then holds only decisions still in force.
 <code>host-lifecycle validate</code> fails an <code>accepted</code> decision that is missing a <code>Scope:</code>
 header or declares <code>Scope: methodology</code>. The template ships <code>call/0000</code> only as a
@@ -788,14 +788,14 @@ path), and the concepts it <code>restates</code> (<code>true</code> for every co
 concepts: it generates the <code>.host</code> stamp and covers the rest. A document that restates only
 home-less doctrine declares no checkable concept, and the tool says so rather than claim a
 coverage it cannot deliver.
-The legacy per-member marker is retired: a surviving <code>front-door = true</code> or <code>entrance = true</code> on a <code>[software]</code> member is a loud error, not the entrance, so declare the stanza.</p>
+The legacy per-member marker is retired: a surviving <code>front-door = true</code> or <code>entrance =  true</code> on a <code>[software]</code> member is a loud error, not the entrance, so declare the stanza.</p>
 </li>
 <li>
 <p><strong>Requirements</strong>: <code>tools/allium</code> (MIT, by JUXT). Does the software meet the
 behaviour the spec states? Author and maintain <code>.allium</code> specs <strong>through the
 allium skills</strong>, not by hand: <code>elicit</code>/<code>distill</code> to author, <code>tend</code> to evolve,
 <code>weed</code> to find spec-to-code divergence, <code>propagate</code> to generate the tests. Gate
-each spec in the software's CI with <code>allium check</code> (structure) + <code>allium analyse</code> (data flow, reachability, terminal states, deadlock) + <code>allium plan</code>
+each spec in the software's CI with <code>allium check</code> (structure) + <code>allium  analyse</code> (data flow, reachability, terminal states, deadlock) + <code>allium plan</code>
 (test obligations).</p>
 </li>
 <li>
@@ -859,7 +859,7 @@ Each obligation MUST be <strong>dispositioned</strong> in a sibling <code>&lt;sp
 discharges it), <code>structural</code> (the spec's own <code>check</code>/<code>analyse</code> lane covers it),
 <code>waived: &lt;reason&gt;</code> (an honest, recorded gap), or a deeper-rung proof: <code>kani:&lt;harness&gt;</code>,
 <code>apalache:&lt;inv&gt;</code>, or <code>tlaps:&lt;theorem&gt;</code> (a host-prove rung discharges it, stronger than
-a test, for all inputs/parameters). <code>host-lifecycle obligations &lt;spec&gt; --tests &lt;dir&gt; [--prove &lt;dir&gt;]</code> fails on any undispositioned obligation, any stale disposition, any
+a test, for all inputs/parameters). <code>host-lifecycle obligations &lt;spec&gt; --tests &lt;dir&gt;  [--prove &lt;dir&gt;]</code> fails on any undispositioned obligation, any stale disposition, any
 <code>test:&lt;name&gt;</code> absent from the test sources, and any rung proof name absent from the
 <code>--prove</code> sources; the software's CI runs it, and <code>software --check</code> HAZARDs a
 <code>.allium</code> that has no <code>.obligations</code> manifest. An
@@ -964,7 +964,7 @@ emits a receipt</strong>, not "every phase runs". Modality is first-class: a pha
 (once per software component), so it can legitimately not run; even then it records
 a <strong>receipt</strong> written by the tool, in <code>.host-receipts</code> for a methodology-version phase
 (adopt, upgrade) and <code>.host-lifecycle-receipts</code> for an operational one: <code>done</code> with re-derivable
-evidence, <code>skip</code> with a cited reason, or tool-computed <code>n-a</code>. <code>host-lifecycle software --check</code> re-verifies each <code>done</code> by the manifest's closed <code>recheck =</code> and
+evidence, <code>skip</code> with a cited reason, or tool-computed <code>n-a</code>. <code>host-lifecycle  software --check</code> re-verifies each <code>done</code> by the manifest's closed <code>recheck =</code> and
 <strong>HAZARDs a phase with no receipt</strong>, the one defect the gate needs; a protected
 core (<code>verify</code>, <code>skippable = false</code>) refuses a skip outright. Operating a phase
 ad-hoc (hand-scaffolding rooms, hand-renaming files, hand-rolling the site or a
@@ -1011,7 +1011,7 @@ re-verifies it nor hazards on its absence, and a materialize whose receipt could
 not be written still succeeds. Do not read the ledger as a complete record of
 every materialization; read it as the events that were recorded. A run that
 aborts leaves none, and a run that realized nothing appends nothing.</p>
-<p>The local environment fingerprint (<code>.host-envhash</code>, read by <code>host-lifecycle env --check</code>) is tooling, not doctrine: it is gitignored, machine-local, advisory,
+<p>The local environment fingerprint (<code>.host-envhash</code>, read by <code>host-lifecycle env  --check</code>) is tooling, not doctrine: it is gitignored, machine-local, advisory,
 and it never gates. Nothing in the spine depends on it.</p>
 <h3 id="never-adopt-a-software-repository-in-place"><a class="header" href="#never-adopt-a-software-repository-in-place">Never adopt a software repository in place</a></h3>
 <p>A host is a <em>separate meta-repo</em>; the software it governs lives beneath it as the
@@ -1030,7 +1030,7 @@ there, then add the software as the Where room with a <code>[software "&lt;name&
 stanza in the host's <code>.host-software</code> (the repo's URL, a pinned SHA, the worktree
 set) and <code>software --materialize</code>. The classify refusal prints these exact steps.</p>
 <h3 id="onboarding-a-project-init-adopt-and-the-two-shims"><a class="header" href="#onboarding-a-project-init-adopt-and-the-two-shims">Onboarding a project: init, adopt, and the two shims</a></h3>
-<p>Starting a project is one engine with two purpose-named faces. <code>host-lifecycle init &lt;name&gt;</code> creates a fresh <code>agentic-&lt;name&gt;</code> in a new folder. <code>host-lifecycle adopt</code>
+<p>Starting a project is one engine with two purpose-named faces. <code>host-lifecycle init  &lt;name&gt;</code> creates a fresh <code>agentic-&lt;name&gt;</code> in a new folder. <code>host-lifecycle adopt</code>
 brings a folder under the methodology by one of three routes: a software repository
 is refused in place (above), an empty <code>agentic-&lt;name&gt;</code> folder is adopted in place,
 and any other folder is arbitrary, so the tool elicits a name, creates the host at
@@ -1140,13 +1140,13 @@ naming the room and the record, never by editing them.</p>
 memory stores are not read. An operator on a harness without the store gets
 the repo tier alone. The store is per-machine: it does not sync across
 machines, and moving or renaming the project directory starts a fresh store,
-since the encoded path changes. The memory tools ride the <code>host-lifecycle mcp</code> stdio server as <code>memory_list</code>, <code>memory_read</code>, <code>memory_write</code>, and
+since the encoded path changes. The memory tools ride the <code>host-lifecycle  mcp</code> stdio server as <code>memory_list</code>, <code>memory_read</code>, <code>memory_write</code>, and
 <code>memory_consolidate</code>; <code>memory_write</code> writes only to the per-user store, never
 the repo tier.</p>
 <h2 id="the-task-graph-in-plan-tasks-are-receipted-nodes"><a class="header" href="#the-task-graph-in-plan-tasks-are-receipted-nodes">The task graph: in-plan tasks are receipted nodes</a></h2>
 <p>A milestone's <code>## Build sequence</code> is not loose prose. Each step is a <strong>task</strong>: an
 anchored <code>### </code> heading under that section, ending in <code>{#anchor}</code> (the placement
-stock mdBook honors), for example <code>### Gather the data {#gather-data}</code>. Its
+stock mdBook honors), for example <code>### Gather the data {#gather-the-data}</code>. Its
 identity is global, <code>plan/NNNN#anchor</code>, so a receipt and a dependency hang on a
 stable anchor, never a position that renumbers when a plan is re-cut. An anchored
 <code>### </code> heading belongs only under <code>## Build sequence</code>, and a build-sequence <code>### </code>
@@ -1180,7 +1180,7 @@ and `install --check` guards the files against drift.
 
 ## Build sequence
 
-### Gather the data {#gather-data}
+### Gather the data {#gather-the-data}
 
 - verify: cargo test gather
 - inputs: src/gather.rs
@@ -1197,7 +1197,7 @@ section (the linear default), and the first task is a root. The project's tasks
 form <strong>one graph</strong> across milestones, and <code>host-lifecycle tasks</code> derives the
 <strong>ready frontier</strong> (the tasks whose prerequisites all carry a done receipt),
 which a coordinator may run in parallel.</li>
-<li><strong><code>verify</code></strong> is a command the gate re-runs (mechanical), or <code>attested &lt;call/NNNN | operator&gt;</code> (a decision the gate resolves, or an operator confirmation).</li>
+<li><strong><code>verify</code></strong> is a command the gate re-runs (mechanical), or <code>attested &lt;call/NNNN  | operator&gt;</code> (a decision the gate resolves, or an operator confirmation).</li>
 <li><strong><code>inputs</code></strong> names the files a mechanical verify covers, fingerprinted so the
 gate flags a done as stale once they drift (<code>call/0018</code>'s input-digest
 staleness, one level down).</li>
@@ -1219,7 +1219,7 @@ own <code>{#anchor}</code>, so it reads as a referenceable divider in the book. 
 group by ordinal position (a work-unit noun ahead of an ordinal); that is the
 position-naming the milestone-naming rule forbids, and the naming gate blocks it
 in both its numeric and its spelled forms.</p>
-<p><strong>Every task emits a receipt, and the gate is mandatory.</strong> <code>host-lifecycle tasks --record</code> writes a receipt into <code>.host-task-receipts</code> (it reads the task's own
+<p><strong>Every task emits a receipt, and the gate is mandatory.</strong> <code>host-lifecycle tasks  --record</code> writes a receipt into <code>.host-task-receipts</code> (it reads the task's own
 <code>verify</code>/<code>inputs</code>, so you never re-type them), a tool-written ledger you never
 hand-edit. <code>software --check</code> HAZARDs a task with no receipt, a <code>done</code> whose
 mechanical inputs drifted or whose citation does not resolve, a <code>skip</code> without a
@@ -1243,7 +1243,7 @@ a push fails (no network, no auth), stop, tell the human which commits are
 unpushed, and do not start work that depends on them.</p>
 <p><strong>Tag every release.</strong> A version bump (a change to the <code>version</code> in a tool's or
 the software's manifest (<code>Cargo.toml</code>, and so on)) <strong>MUST</strong> be accompanied by a matching
-annotated git tag <code>vX.Y.Z</code> at the release commit, pushed alongside it (<code>git tag -a vX.Y.Z -m "&lt;name&gt; vX.Y.Z" &amp;&amp; git push origin vX.Y.Z</code>). The tag <strong>is</strong> the release:
+annotated git tag <code>vX.Y.Z</code> at the release commit, pushed alongside it (<code>git tag -a  vX.Y.Z -m "&lt;name&gt; vX.Y.Z" &amp;&amp; git push origin vX.Y.Z</code>). The tag <strong>is</strong> the release:
 a tag-triggered CI job builds the artifacts from it (e.g. a <code>v*</code> release workflow).
 An untagged version bump is an unreleased version, a defect; back-fill the tag at
 its bump commit. Do not re-pin <code>.host-software</code> (or a tool pointer) to a
