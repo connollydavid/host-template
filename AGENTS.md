@@ -889,7 +889,7 @@ and `install --check` guards the files against drift.
 
 ### Ship it {#ship-it}
 
-- depends: #gather-data
+- depends: #gather-the-data
 - verify: attested call/0007
 ```
 
