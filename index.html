@@ -177,17 +177,17 @@
 <p>A template for starting an <strong>agentic project</strong> (e.g. <code>agentic-acme</code>): a thin governance shell
 that holds the <em>thought</em> about a piece of software (its plans, decisions,
 specifications, and the people it serves) while the software itself, the
-<em>action</em>, lives in a submodule beneath it.</p>
+<em>action</em>, lives beneath it as a bare store with worktrees (the <em>Where</em> room).</p>
 <p>The point is separation. Thought lives in the host, where it is versioned and
-audited, and a reader needs no checkout. Action lives in the submodule. An agent
+audited, and a reader needs no checkout. Action lives in the worktree. An agent
 working in the host reads <code>AGENTS.md</code> and knows exactly how to proceed.</p>
 <h2 id="whats-in-the-box"><a class="header" href="#whats-in-the-box">What's in the box</a></h2>
 <p>Five rooms, one per question you ask about any work:</p>
 <div class="table-wrapper"><table><thead><tr><th>Question</th><th>Room</th><th>Holds</th></tr></thead><tbody>
 <tr><td>Who</td><td><code>cast/</code></td><td>personas: the people the software serves</td></tr>
-<tr><td>What</td><td><code>plan/&lt;milestone&gt;/spec/</code></td><td>specs: behaviour (<code>.allium</code>), timing (<code>.tla</code>)</td></tr>
+<tr><td>What</td><td><code>&lt;software&gt;/</code> (with the code)</td><td>specifications: behaviour (<code>.allium</code>), timing (<code>.tla</code>), verified in the software's own CI</td></tr>
 <tr><td>When</td><td><code>plan/</code></td><td>the milestone index and folders</td></tr>
-<tr><td>Where</td><td><code>&lt;software&gt;/</code></td><td>the hosted software submodule, which you add</td></tr>
+<tr><td>Where</td><td><code>&lt;software&gt;/</code></td><td>the hosted software, a bare store with worktrees; you add it</td></tr>
 <tr><td>Why</td><td><code>call/</code></td><td>decisions, in MADR format</td></tr>
 <tr><td>How</td><td><code>AGENTS.md</code> + <code>tools/</code></td><td>the operating manual and the verification tools</td></tr>
 </tbody></table>
@@ -218,8 +218,10 @@ git submodule update --init --recursive   # if you skipped --recurse-submodules
 <ol>
 <li>Replace the example personas in <code>cast/</code> (<code>mara.md</code>, <code>wren.md</code>) with your own;
 <code>cast/applying-personas.md</code> gives the process.</li>
-<li>Add your software as the hosted submodule:
-<code>git submodule add &lt;url&gt; &lt;software&gt;/</code>.</li>
+<li>Embed your software as the Where room: write a <code>[software "&lt;name&gt;"]</code> stanza
+in <code>.host-software</code> (the URL, a pinned SHA, the worktree set), then run
+<code>host-lifecycle software --materialize</code>. The entrance README's scaffold step
+spells out the recipe.</li>
 <li>Start your first milestone under <code>plan/</code>, and read <code>AGENTS.md</code> before you
 write anything.</li>
 </ol>
