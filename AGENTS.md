@@ -845,7 +845,7 @@ the repo tier.
 
 A milestone's `## Build sequence` is not loose prose. Each step is a **task**: an
 anchored `### ` heading under that section, ending in `{#anchor}` (the placement
-stock mdBook honors), for example `### Gather the data {#gather-data}`. Its
+stock mdBook honors), for example `### Gather the data {#gather-the-data}`. Its
 identity is global, `plan/NNNN#anchor`, so a receipt and a dependency hang on a
 stable anchor, never a position that renumbers when a plan is re-cut. An anchored
 `### ` heading belongs only under `## Build sequence`, and a build-sequence `### `
@@ -882,7 +882,7 @@ and `install --check` guards the files against drift.
 
 ## Build sequence
 
-### Gather the data {#gather-data}
+### Gather the data {#gather-the-data}
 
 - verify: cargo test gather
 - inputs: src/gather.rs
