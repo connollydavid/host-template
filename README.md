@@ -3,10 +3,10 @@
 A template for starting an **agentic project** (e.g. `agentic-acme`): a thin governance shell
 that holds the *thought* about a piece of software (its plans, decisions,
 specifications, and the people it serves) while the software itself, the
-*action*, lives in a submodule beneath it.
+*action*, lives beneath it as a bare store with worktrees (the *Where* room).
 
 The point is separation. Thought lives in the host, where it is versioned and
-audited, and a reader needs no checkout. Action lives in the submodule. An agent
+audited, and a reader needs no checkout. Action lives in the worktree. An agent
 working in the host reads `AGENTS.md` and knows exactly how to proceed.
 
 ## What's in the box
@@ -16,9 +16,9 @@ Five rooms, one per question you ask about any work:
 | Question | Room | Holds |
 |----------|------|-------|
 | Who  | `cast/` | personas: the people the software serves |
-| What | `plan/<milestone>/spec/` | specs: behaviour (`.allium`), timing (`.tla`) |
+| What | `<software>/` (with the code) | specifications: behaviour (`.allium`), timing (`.tla`), verified in the software's own CI |
 | When | `plan/` | the milestone index and folders |
-| Where | `<software>/` | the hosted software submodule, which you add |
+| Where | `<software>/` | the hosted software, a bare store with worktrees; you add it |
 | Why  | `call/` | decisions, in MADR format |
 | How  | `AGENTS.md` + `tools/` | the operating manual and the verification tools |
 
@@ -54,8 +54,10 @@ Then make it yours:
 
 1. Replace the example personas in `cast/` (`mara.md`, `wren.md`) with your own;
    `cast/applying-personas.md` gives the process.
-2. Add your software as the hosted submodule:
-   `git submodule add <url> <software>/`.
+2. Embed your software as the Where room: write a `[software "<name>"]` stanza
+   in `.host-software` (the URL, a pinned SHA, the worktree set), then run
+   `host-lifecycle software --materialize`. The entrance README's scaffold step
+   spells out the recipe.
 3. Start your first milestone under `plan/`, and read `AGENTS.md` before you
    write anything.
 
